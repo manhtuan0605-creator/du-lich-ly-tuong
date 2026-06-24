@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chuyến du lịch lý tưởng</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #f4f4f4;
+            font-family: system-ui, sans-serif;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 320px;
+        }
+        h1 { font-size: 1.5rem; text-align: center; margin-bottom: 20px; }
+        .row { display: flex; justify-content: space-between; align-items: center; margin: 15px 0; }
+        .switch { position: relative; width: 50px; height: 26px; }
+        .switch input { display: none; }
+        .slider { position: absolute; inset: 0; background: #ccc; border-radius: 30px; cursor: pointer; transition: 0.3s; }
+        .slider:before { content: ""; position: absolute; width: 20px; height: 20px; left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: 0.3s; }
+        input:checked + .slider { background: #34c759; }
+        input:checked + .slider:before { transform: translateX(24px); }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>✈️ Chuyến du lịch lý tưởng</h1>
+    <p>Select all to see the destination!</p>
+    <div class="row"><span>📍 Gần</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+    <div class="row"><span>💸 Rẻ</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+    <div class="row"><span>✨ Đẹp</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+    <div class="row"><span>🎨 Niche</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+    <div class="row"><span>🌿 Chill</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+</div>
+
+<script>
+    const toggles = [...document.querySelectorAll('input[type="checkbox"]')];
+    let activeOrder = [];
+    let autoDisableCount = 0;
+    let messageShown = false;
+
+    toggles.forEach(toggle => {
+        toggle.addEventListener('change', () => {
+            if (toggle.checked) {
+                activeOrder.push(toggle);
+
+                // Nếu bật quá 4 cái, tự động tắt cái lâu nhất
+                if (activeOrder.length > 4) {
+                    const oldest = activeOrder.shift();
+                    oldest.checked = false;
+                    autoDisableCount++;
+
+                    console.log("Số lần tự tắt: " + autoDisableCount);
+
+                    if (autoDisableCount >= 3 && !messageShown) {
+                        messageShown = true;
+                        setTimeout(() => {
+                            alert(
+                                "📢Không tìm thấy kết quả phù hợp.\n\n" +
+                                "Đây là Hà Nội chứ không phải thiên đường.\n\n" +
+                                "Nếu tìm được quán như vậy, vui lòng gửi địa chỉ cho em Tuấn."
+                            );
+                        }, 200);
+                    }
+                }
+            } else {
+                // Nếu người dùng chủ động tắt, xóa khỏi mảng theo dõi
+                activeOrder = activeOrder.filter(item => item !== toggle);
+            }
+        });
+    });
+</script>
+</body>
+</html>
